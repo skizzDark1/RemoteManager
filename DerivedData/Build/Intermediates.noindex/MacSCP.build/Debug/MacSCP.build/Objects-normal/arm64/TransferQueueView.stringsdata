@@ -1,0 +1,40 @@
+{
+  "source": "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/Transfers/TransferQueueView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Drag local files into the remote browser to upload.",
+        "location": {
+          "startingColumn": 95,
+          "startingLine": 23
+        }
+      },
+      {
+        "comment": "",
+        "key": "No Transfers",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 23
+        }
+      },
+      {
+        "comment": "",
+        "key": "Transfer Queue",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 10
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld jobs",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 13
+        }
+      }
+    ]
+  },
+  "version": 1
+}

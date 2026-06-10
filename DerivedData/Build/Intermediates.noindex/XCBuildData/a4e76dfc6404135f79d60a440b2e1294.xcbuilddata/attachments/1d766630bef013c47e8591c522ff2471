@@ -1,0 +1,239 @@
+{
+  "" : {
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCP-primary.dia",
+    "emit-module-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCP-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCP-primary-emit-module.dia",
+    "pch" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCP-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCP-primary.swiftdeps"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/App/MacSCPApp.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCPApp.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCPApp.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCPApp.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCPApp.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCPApp.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCPApp.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCPApp.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MacSCPApp~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Domain/Models/RemoteFileItem.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileItem.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileItem.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileItem.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileItem.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileItem.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileItem.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileItem.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileItem~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Domain/Models/RemoteProtocolKind.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProtocolKind.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProtocolKind.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProtocolKind.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProtocolKind.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProtocolKind.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProtocolKind.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProtocolKind.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProtocolKind~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Domain/Models/ServerProfile.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfile.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfile.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfile.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfile.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfile.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfile.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfile.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfile~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Domain/Models/TransferJob.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferJob.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferJob.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferJob.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferJob.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferJob.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferJob.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferJob.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferJob~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Domain/Providers/RemoteFileProvider.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileProvider.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileProvider.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileProvider.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileProvider.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileProvider.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileProvider.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileProvider.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileProvider~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Infrastructure/Keychain/CredentialsManager.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/CredentialsManager.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/CredentialsManager.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/CredentialsManager.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/CredentialsManager.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/CredentialsManager.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/CredentialsManager.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/CredentialsManager.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/CredentialsManager~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Infrastructure/Persistence/ServerProfileStore.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileStore.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileStore.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileStore.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileStore.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileStore.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileStore.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileStore.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileStore~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Infrastructure/Providers/RemoteProviderFactory.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProviderFactory.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProviderFactory.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProviderFactory.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProviderFactory.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProviderFactory.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProviderFactory.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProviderFactory.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteProviderFactory~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Infrastructure/Providers/SFTP/SFTPProvider.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/SFTPProvider.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/SFTPProvider.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/SFTPProvider.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/SFTPProvider.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/SFTPProvider.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/SFTPProvider.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/SFTPProvider.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/SFTPProvider~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/ViewModels/ConnectionViewModel.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionViewModel.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionViewModel.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionViewModel.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionViewModel.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionViewModel.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionViewModel.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionViewModel.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionViewModel~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/ViewModels/RemoteBrowserViewModel.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserViewModel.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserViewModel.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserViewModel.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserViewModel.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserViewModel.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserViewModel.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserViewModel.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserViewModel~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/ViewModels/ServerListViewModel.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListViewModel.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListViewModel.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListViewModel.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListViewModel.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListViewModel.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListViewModel.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListViewModel.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListViewModel~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/MainShellView.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MainShellView.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MainShellView.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MainShellView.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MainShellView.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MainShellView.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MainShellView.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MainShellView.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/MainShellView~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/RemoteBrowser/RemoteBrowserView.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserView.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserView.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserView.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserView.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserView.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserView.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserView.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteBrowserView~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/RemoteBrowser/RemoteFileRow.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileRow.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileRow.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileRow.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileRow.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileRow.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileRow.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileRow.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/RemoteFileRow~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/Servers/ConnectionView.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionView.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionView.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionView.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionView.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionView.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionView.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionView.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ConnectionView~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/Servers/ServerListView.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListView.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListView.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListView.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListView.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListView.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListView.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListView.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerListView~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/Servers/ServerProfileEditorView.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileEditorView.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileEditorView.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileEditorView.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileEditorView.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileEditorView.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileEditorView.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileEditorView.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/ServerProfileEditorView~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/Transfers/TransferQueueView.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueView.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueView.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueView.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueView.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueView.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueView.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueView.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueView~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Presentation/Views/Transfers/TransferRow.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferRow.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferRow.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferRow.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferRow.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferRow.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferRow.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferRow.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferRow~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Transfers/TransferManager.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferManager.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferManager.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferManager.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferManager.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferManager.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferManager.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferManager.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferManager~partial.swiftmodule"
+  },
+  "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/MacSCP/Transfers/TransferQueueActor.swift" : {
+    "const-values" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueActor.swiftconstvalues",
+    "dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueActor.d",
+    "diagnostics" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueActor.dia",
+    "index-unit-output-path" : "/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueActor.o",
+    "llvm-bc" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueActor.bc",
+    "object" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueActor.o",
+    "swift-dependencies" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueActor.swiftdeps",
+    "swiftmodule" : "/Users/vitorcalisto/Documents/xcode/MacSCP/MacSCP/DerivedData/Build/Intermediates.noindex/MacSCP.build/Debug/MacSCP.build/Objects-normal/arm64/TransferQueueActor~partial.swiftmodule"
+  }
+}
