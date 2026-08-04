@@ -6,6 +6,13 @@ struct RemoteBrowserView: View {
     @ObservedObject var viewModel: RemoteBrowserViewModel
     @ObservedObject var transferManager: TransferManager
 
+    /// Synchronous on purpose. An escaping `async` closure stored in a View struct is
+    /// what corrupted `ServerProfile` in the profile editor — the caller owns the
+    /// Task here, for the same reason.
+    let onDisconnect: () -> Void
+
+    @State private var isShowingDisconnectConfirm = false
+
     @State private var isDropTargeted = false
 
     @State private var moveDestination = ""
@@ -46,6 +53,16 @@ struct RemoteBrowserView: View {
             Button("OK") { viewModel.errorMessage = nil }
         } message: {
             Text(viewModel.errorMessage ?? "")
+        }
+        .confirmationDialog(
+            "Disconnect while transfers are running?",
+            isPresented: $isShowingDisconnectConfirm,
+            titleVisibility: .visible
+        ) {
+            Button("Pause and Disconnect") { onDisconnect() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Transfers in progress will be paused. They keep their place and can be resumed once you reconnect.")
         }
     }
 
@@ -225,6 +242,21 @@ struct RemoteBrowserView: View {
                 Label("Move to…", systemImage: "arrow.right.doc.on.clipboard")
             }
             .disabled(!viewModel.hasSelection)
+
+            Divider()
+                .frame(height: 16)
+
+            // Asks first only when there is actually something to lose. A dialog that
+            // appears every time teaches people to dismiss it without reading.
+            Button {
+                if transferManager.hasActiveJobs {
+                    isShowingDisconnectConfirm = true
+                } else {
+                    onDisconnect()
+                }
+            } label: {
+                Label("Disconnect", systemImage: "eject")
+            }
         }
         .padding(12)
     }

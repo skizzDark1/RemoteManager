@@ -8,6 +8,10 @@ final class ServerListViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
 
+    /// Set when the stored list was read only partially, so the UI can warn the
+    /// user before they make an edit that overwrites the file.
+    @Published var loadWarning: String?
+
     private let profileStore: ServerProfileStore
     private let credentialsManager: CredentialsManager
 
@@ -31,11 +35,37 @@ final class ServerListViewModel: ObservableObject {
         defer { isLoading = false }
 
         do {
-            profiles = try await profileStore.loadProfiles()
+            let result = try await profileStore.loadProfiles()
+            profiles = result.profiles
             selectedProfileID = selectedProfileID ?? profiles.first?.id
+
+            // A partial read must never pass silently: the list on screen is not
+            // what's on disk, and the next save would make the difference permanent.
+            if result.isDegraded {
+                loadWarning = Self.warningMessage(for: result)
+            }
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    private static func warningMessage(for result: ProfilesLoadResult) -> String {
+        var parts: [String] = []
+
+        if result.wasUnreadable {
+            parts.append("The saved server list could not be read, so no servers were loaded.")
+        } else if result.droppedCount > 0 {
+            let noun = result.droppedCount == 1 ? "server" : "servers"
+            parts.append("\(result.droppedCount) saved \(noun) could not be read and were left out of the list.")
+        }
+
+        parts.append("Adding, editing or deleting a server will rewrite the stored file without the missing entries.")
+
+        if let url = result.quarantineURL {
+            parts.append("The original file was preserved at:\n\(url.path)")
+        }
+
+        return parts.joined(separator: "\n\n")
     }
 
     func save(profile: ServerProfile, password: String?) async {

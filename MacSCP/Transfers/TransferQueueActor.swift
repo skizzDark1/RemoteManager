@@ -27,4 +27,19 @@ actor TransferQueueActor {
         mutate(&jobs[index])
         return jobs
     }
+
+    /// Drops one job. A no-op if it is already gone, which keeps a removal racing a
+    /// transfer's own terminal update harmless.
+    func remove(_ id: UUID) -> [TransferJob] {
+        jobs.removeAll { $0.id == id }
+        return jobs
+    }
+
+    /// Drops every job that has stopped for good. The predicate lives on
+    /// `TransferJob` rather than being passed in, so "finished" means the same thing
+    /// here as it does to the button that enables the action.
+    func removeFinished() -> [TransferJob] {
+        jobs.removeAll(where: \.isFinished)
+        return jobs
+    }
 }

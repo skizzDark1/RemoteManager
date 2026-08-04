@@ -37,11 +37,18 @@ struct MainShellView: View {
             await serverListViewModel.load()
         }
         .onChange(of: serverListViewModel.selectedProfileID) {
-            Task {
-                await connectionViewModel.disconnect()
-                remoteBrowserViewModel.detach()
-            }
+            // Switching servers is a disconnect too, and used to drop the connection
+            // out from under any running transfer.
+            Task { await disconnect() }
         }
+    }
+
+    /// The one way the connection is torn down, whether the user pressed Disconnect
+    /// or simply picked a different server.
+    private func disconnect() async {
+        await transferManager.pauseAllAndWait()
+        await connectionViewModel.disconnect()
+        remoteBrowserViewModel.detach()
     }
 
     @ViewBuilder
@@ -50,7 +57,9 @@ struct MainShellView: View {
             RemoteBrowserView(
                 viewModel: remoteBrowserViewModel,
                 transferManager: transferManager
-            )
+            ) {
+                Task { await disconnect() }
+            }
         } else {
             ConnectionView(
                 profile: serverListViewModel.selectedProfile,

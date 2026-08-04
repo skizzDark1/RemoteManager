@@ -15,12 +15,23 @@ struct ServerProfileEditorView: View {
     @State private var password: String
     @State private var remoteStartPath: String
 
-    let onSave: (ServerProfile, String?) async -> Void
+    /// Synchronous and MainActor-bound on purpose — do not make this `async` again.
+    ///
+    /// This was previously `(ServerProfile, String?) async -> Void`. An escaping,
+    /// non-Sendable `async` closure stored in a View struct forces the compiler to
+    /// hand `ServerProfile` across a reabstraction thunk into an async context, and
+    /// that path corrupted the struct's reference-counted fields: the receiver
+    /// crashed in `swift_retain` while making its first copy of the value
+    /// (`outlined init with copy of ServerProfile`).
+    ///
+    /// Passing the value synchronously keeps the copy on the MainActor and removes
+    /// the thunk entirely. The caller owns the Task for any async persistence.
+    let onSave: @MainActor (ServerProfile, String?) -> Void
 
     init(
         profile: ServerProfile? = nil,
         existingPassword: String? = nil,
-        onSave: @escaping (ServerProfile, String?) async -> Void
+        onSave: @escaping @MainActor (ServerProfile, String?) -> Void
     ) {
         self.editingProfile = profile
         self.onSave = onSave
@@ -69,7 +80,7 @@ struct ServerProfileEditorView: View {
                     dismiss()
                 }
                 Button("Save") {
-                    Task { await save() }
+                    save()
                 }
                 .keyboardShortcut(.defaultAction)
                 .disabled(!isValid)
@@ -83,7 +94,10 @@ struct ServerProfileEditorView: View {
         !name.isEmpty && !host.isEmpty && !username.isEmpty && Int(port) != nil
     }
 
-    private func save() async {
+    /// Builds the profile and hands it to the caller. Deliberately synchronous:
+    /// every `@State` value is read, and the struct is built and passed on, inside
+    /// a single MainActor turn with no suspension point in between.
+    private func save() {
         let parsedPort = Int(port)
         let profile: ServerProfile
 
@@ -108,6 +122,6 @@ struct ServerProfileEditorView: View {
             )
         }
 
-        await onSave(profile, password.isEmpty ? nil : password)
+        onSave(profile, password.isEmpty ? nil : password)
     }
 }

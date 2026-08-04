@@ -10,6 +10,11 @@ import Crypto
 /// time a host is seen its key fingerprint is recorded; on later connections the
 /// presented key must match, otherwise the connection is refused as a possible
 /// man-in-the-middle — the same protection `ssh` gives via known_hosts.
+///
+/// Transfers stream in fixed-size chunks rather than loading the whole file into
+/// memory. That is what makes real progress and resume possible at all: the loop
+/// always knows how many bytes are confirmed, so an interrupted transfer can say
+/// exactly where it stopped.
 actor SFTPProvider: RemoteFileProvider {
     private let profile: ServerProfile
     private let password: String?
@@ -18,6 +23,28 @@ actor SFTPProvider: RemoteFileProvider {
 
     /// Shared across connections so all profiles consult the same known-hosts file.
     private static let knownHosts = KnownHostsStore()
+
+    /// 32,000 bytes — deliberately not 32 KiB. Citadel re-slices writes at 32,000,
+    /// so a 32,768-byte chunk becomes two SFTP requests (32,000 + 768) and doubles
+    /// the round trips for nothing.
+    private static let chunkSize = 32_000
+
+    // How many of those chunks are kept in flight at once is the single biggest
+    // factor in throughput, and it is why a naive client feels so much slower than
+    // WinSCP or FileZilla. SFTP is request/response, so a loop that awaits each
+    // 32 KB write before sending the next is capped at `chunk ÷ round-trip` —
+    // roughly 1 MB/s on a 30 ms link, however much bandwidth is available. Latency
+    // alone decides it; bandwidth never enters into it.
+    //
+    // Citadel awaits each slice inside a single `write` call, so the pipelining has
+    // to happen here. Its `SFTPClient` is built for it: requests carry IDs and
+    // pending responses live in a lock-protected map, so many can be outstanding.
+    //
+    // The size itself is not a constant — see `AdaptiveTransferWindow`, which finds
+    // it per transfer by growing until throughput stops improving.
+
+    /// SFTP seeks freely, so both directions resume.
+    let capabilities = ProviderCapabilities.all
 
     init(profile: ServerProfile, password: String?) {
         self.profile = profile
@@ -93,40 +120,342 @@ actor SFTPProvider: RemoteFileProvider {
         return items.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
-    func upload(localURL: URL, to remoteDirectory: String) async throws {
-        let sftp = try ensureConnected()
-        let data = try Data(contentsOf: localURL)
-        let remotePath = Self.join(remoteDirectory, localURL.lastPathComponent)
+    // MARK: - Transfers
 
-        let file = try await sftp.openFile(filePath: remotePath, flags: [.write, .create, .truncate])
+    @discardableResult
+    func upload(
+        localURL: URL,
+        to remoteDirectory: String,
+        resuming: TransferCheckpoint?,
+        progress: @escaping TransferProgressHandler
+    ) async throws -> TransferCheckpoint? {
+        let sftp = try ensureConnected()
+        let remotePath = Self.join(remoteDirectory, localURL.lastPathComponent)
+        let totalBytes = Self.fileSize(at: localURL)
+
+        // A checkpoint only says "a resume was intended". The number of bytes the
+        // server actually holds is the truth — trusting the stored offset blindly
+        // would punch a hole in the file if the previous run's last write never
+        // landed. So re-stat and take the smaller of the two.
+        var offset: Int64 = 0
+        if case .byteOffset(let checkpointOffset)? = resuming, checkpointOffset > 0 {
+            var remoteSize: Int64 = 0
+            if let attributes = try? await sftp.getAttributes(at: remotePath),
+               let size = attributes.size {
+                remoteSize = Int64(size)
+            }
+
+            if let totalBytes, remoteSize > totalBytes {
+                // The server holds more than the local file now has, so the local file
+                // changed between attempts. Resuming would leave the old tail sitting
+                // past the new end of file — a silently corrupt upload. Start over.
+                offset = 0
+            } else {
+                // The checkpoint may lag slightly behind reality, because progress
+                // updates are throttled. Re-sending a little is harmless; writing past
+                // a gap would not be, so take whichever is smaller.
+                offset = min(checkpointOffset, remoteSize)
+            }
+        }
+
+        // Truncate only on a fresh upload. Truncating a resume would delete exactly
+        // the bytes we are trying to keep.
+        let flags: SFTPOpenFileFlags = offset > 0 ? [.write, .create] : [.write, .create, .truncate]
+
+        let handle = try FileHandle(forReadingFrom: localURL)
+        defer { try? handle.close() }
+        if offset > 0 {
+            try handle.seek(toOffset: UInt64(offset))
+        }
+
+        let file = try await sftp.openFile(filePath: remotePath, flags: flags)
+        var window = AdaptiveTransferWindow()
+
         do {
-            var buffer = ByteBufferAllocator().buffer(capacity: data.count)
-            buffer.writeBytes(data)
-            try await file.write(buffer)
+            progress(offset, totalBytes, window.size)
+
+            // A *sliding* window, not a batch of windows.
+            //
+            // Draining the whole window before sending the next one leaves the pipe
+            // empty for a full round trip every cycle. Throughput then works out at
+            // `W·chunk / (W·chunk/bandwidth + RTT)` — with a window near the
+            // bandwidth-delay product that is barely half the available bandwidth, and
+            // reaching 95% would need a window roughly twenty times the BDP. Refilling
+            // a slot the moment one completes keeps requests on the wire continuously
+            // and needs only about one BDP in flight.
+            var issueOffset = offset
+            var nextIndexToIssue = 0
+            var nextIndexToCommit = 0
+            var endOfSlice: [Int: Int64] = [:]
+            var completed: Set<Int> = []
+            var inFlight = 0
+            var reachedEndOfFile = false
+
+            try await withThrowingTaskGroup(of: Int.self) { group in
+                while true {
+                    // Top up to the current window size. `window.size` is re-read every
+                    // pass, so adaptive growth takes effect without draining anything.
+                    // Reading the local file here, on the actor, keeps the FileHandle
+                    // single-threaded — only the network writes run concurrently.
+                    while inFlight < window.size, !reachedEndOfFile, !Task.isCancelled {
+                        guard let data = try handle.read(upToCount: Self.chunkSize), !data.isEmpty else {
+                            reachedEndOfFile = true
+                            break
+                        }
+
+                        var scratch = ByteBufferAllocator().buffer(capacity: data.count)
+                        scratch.writeBytes(data)
+                        // Handed to the child as a `let`: capturing a mutable local in
+                        // a concurrently-executing closure is an error, not a warning.
+                        let buffer = scratch
+
+                        let index = nextIndexToIssue
+                        let sliceOffset = issueOffset
+                        // The actual byte count, never the requested one: a short read
+                        // then shifts every later slice by the same amount instead of
+                        // leaving a hole.
+                        issueOffset += Int64(data.count)
+                        endOfSlice[index] = issueOffset
+                        nextIndexToIssue += 1
+                        inFlight += 1
+
+                        group.addTask {
+                            try await file.write(buffer, at: UInt64(sliceOffset))
+                            return index
+                        }
+                    }
+
+                    guard inFlight > 0, let finished = try await group.next() else { break }
+
+                    inFlight -= 1
+                    completed.insert(finished)
+
+                    // Advance the confirmed offset across the contiguous prefix only.
+                    // Slices finish out of order, and a checkpoint has to name a point
+                    // the server holds with nothing missing behind it.
+                    while completed.contains(nextIndexToCommit), let end = endOfSlice[nextIndexToCommit] {
+                        let committed = end - offset
+                        offset = end
+
+                        completed.remove(nextIndexToCommit)
+                        endOfSlice.removeValue(forKey: nextIndexToCommit)
+                        nextIndexToCommit += 1
+
+                        window.record(bytes: committed)
+                        progress(offset, totalBytes, window.size)
+                    }
+                }
+            }
+
+            // Cancellation that lands after the last slice committed is not a pause —
+            // the whole file is already on the server.
+            if Task.isCancelled, offset < (totalBytes ?? .max) {
+                try? await file.close()
+                return .byteOffset(offset)
+            }
+
+            // A loop that ends before the whole file was sent is not a success. Without
+            // this, a local file truncated mid-transfer — or a read error surfacing as
+            // a short read — would be published as a completed upload.
+            if let totalBytes, offset < totalBytes {
+                throw RemoteProviderError.commandFailed(
+                    "Upload ended early: sent \(offset) of \(totalBytes) bytes."
+                )
+            }
+
             try await file.close()
+            return nil
         } catch {
             try? await file.close()
+
+            // Decide on task state, not on error type. Citadel awaits an NIO promise
+            // and is not cancellation-aware, so pausing rarely produces a
+            // `CancellationError` — what escapes is usually a channel error from the
+            // teardown. Keying off the error type alone would report every pause as a
+            // permanent failure.
+            if Task.isCancelled || error is CancellationError {
+                return .byteOffset(offset)
+            }
+
+            if let providerError = error as? RemoteProviderError {
+                throw providerError
+            }
             throw RemoteProviderError.commandFailed("Upload failed: \(error.localizedDescription)")
         }
     }
 
-    func download(remotePath: String, to localDirectory: URL) async throws {
+    @discardableResult
+    func download(
+        remotePath: String,
+        to localDirectory: URL,
+        resuming: TransferCheckpoint?,
+        progress: @escaping TransferProgressHandler
+    ) async throws -> TransferCheckpoint? {
         let sftp = try ensureConnected()
-        let localURL = localDirectory.appendingPathComponent(
-            URL(fileURLWithPath: remotePath).lastPathComponent
-        )
+
+        let filename = URL(fileURLWithPath: remotePath).lastPathComponent
+        let finalURL = localDirectory.appendingPathComponent(filename)
+        // Partial data goes to a sidecar file. Without this, a half-finished
+        // download sits in ~/Downloads under its real name looking complete, and
+        // silently truncated files are far worse than an obviously unfinished one.
+        let partURL = PartialDownloadFile.url(forRemotePath: remotePath, in: localDirectory)
+
+        var totalBytes: Int64?
+        if let attributes = try? await sftp.getAttributes(at: remotePath), let size = attributes.size {
+            totalBytes = Int64(size)
+        }
+
+        // As with upload, the filesystem is the authority on how much we really have.
+        var offset: Int64 = 0
+        if case .byteOffset? = resuming, let partialSize = Self.fileSize(at: partURL) {
+            offset = partialSize
+        } else {
+            // Starting over: drop any stale partial so we never append to it.
+            try? FileManager.default.removeItem(at: partURL)
+        }
+
+        // A partial larger than the remote file means the sidecar is stale — the
+        // remote file was replaced by a smaller one. Left alone, the loop below would
+        // exit immediately and publish those stale bytes as a finished download.
+        if let totalBytes, offset > totalBytes {
+            try? FileManager.default.removeItem(at: partURL)
+            offset = 0
+        }
+
+        if !FileManager.default.fileExists(atPath: partURL.path) {
+            FileManager.default.createFile(atPath: partURL.path, contents: nil)
+        }
+
+        let handle = try FileHandle(forWritingTo: partURL)
+        defer { try? handle.close() }
+        try handle.seek(toOffset: UInt64(offset))
 
         let file = try await sftp.openFile(filePath: remotePath, flags: .read)
+        var window = AdaptiveTransferWindow()
+
         do {
-            let buffer = try await file.readAll()
+            // Downloads still use a drained batch rather than a sliding window. Out of
+            // order completions would have to be written at explicit offsets, which
+            // breaks the invariant the resume path depends on — that the `.part` file's
+            // size *is* the number of valid bytes. Worth doing, but not worth doing at
+            // the same time as the upload change.
+            progress(offset, totalBytes, window.size)
+
+            while true {
+                if Task.isCancelled {
+                    try? handle.synchronize()
+                    try? await file.close()
+                    return .byteOffset(offset)
+                }
+
+                // Prefer stopping because we reached the known size over probing past
+                // the end: a read at EOF is allowed to throw rather than return empty.
+                if let totalBytes, offset >= totalBytes { break }
+
+                // Plan a window of contiguous reads, clamped to the known size so we
+                // never request past the end of the file.
+                var plan: [(offset: Int64, length: Int)] = []
+                var planned = offset
+
+                // With no known size the window cannot be clamped to the end of the
+                // file, so a full window would fire reads past EOF. Citadel returns an
+                // empty buffer there, but a server that reports EOF as a status error
+                // would fail an otherwise complete download. Go one at a time instead.
+                let batchSize = totalBytes == nil ? 1 : window.size
+
+                for _ in 0 ..< batchSize {
+                    var length = Self.chunkSize
+                    if let totalBytes {
+                        let remaining = totalBytes - planned
+                        if remaining <= 0 { break }
+                        length = Int(min(Int64(length), remaining))
+                    }
+                    plan.append((planned, length))
+                    planned += Int64(length)
+                }
+
+                if plan.isEmpty { break }
+
+                // Issue the whole window at once, then put the pieces back in order.
+                let results = try await withThrowingTaskGroup(
+                    of: (Int, ByteBuffer).self
+                ) { group -> [(Int, ByteBuffer)] in
+                    for (index, item) in plan.enumerated() {
+                        group.addTask {
+                            let buffer = try await file.read(
+                                from: UInt64(item.offset),
+                                length: UInt32(item.length)
+                            )
+                            return (index, buffer)
+                        }
+                    }
+
+                    var collected: [(Int, ByteBuffer)] = []
+                    for try await result in group {
+                        collected.append(result)
+                    }
+                    return collected.sorted { $0.0 < $1.0 }
+                }
+
+                var advanced: Int64 = 0
+                var reachedEnd = false
+
+                for (index, buffer) in results {
+                    let count = buffer.readableBytes
+                    if count == 0 {
+                        reachedEnd = true
+                        break
+                    }
+
+                    try handle.write(contentsOf: Data(buffer.readableBytesView))
+                    advanced += Int64(count)
+                    progress(offset + advanced, totalBytes, batchSize)
+
+                    // SFTP may legally return fewer bytes than asked for. Everything
+                    // after a short read would land at the wrong place and leave a hole
+                    // in the file, so drop the rest of the window and re-request those
+                    // offsets on the next pass.
+                    if count < plan[index].length { break }
+                }
+
+                offset += advanced
+                window.record(bytes: advanced)
+                if reachedEnd || advanced == 0 { break }
+            }
+
+            try handle.synchronize()
             try await file.close()
-            let data = Data(buffer.readableBytesView)
-            try data.write(to: localURL)
+
+            // Publishing a short file under the real name is precisely the corruption
+            // the sidecar exists to prevent, so a download that ended early stays a
+            // `.part` and is reported as a failure a resume can pick up.
+            if let totalBytes, offset < totalBytes {
+                throw RemoteProviderError.commandFailed(
+                    "Download ended early: got \(offset) of \(totalBytes) bytes."
+                )
+            }
+
+            // Only now does the file take its real name.
+            try? FileManager.default.removeItem(at: finalURL)
+            try FileManager.default.moveItem(at: partURL, to: finalURL)
+            return nil
         } catch {
+            // Leave the .part file in place — it is what a later resume builds on.
+            try? handle.synchronize()
             try? await file.close()
+
+            if Task.isCancelled || error is CancellationError {
+                return .byteOffset(offset)
+            }
+
+            if let providerError = error as? RemoteProviderError {
+                throw providerError
+            }
             throw RemoteProviderError.commandFailed("Download failed: \(error.localizedDescription)")
         }
     }
+
+    // MARK: - File operations
 
     func moveItem(from sourcePath: String, to destinationPath: String) async throws {
         let sftp = try ensureConnected()
@@ -152,6 +481,14 @@ actor SFTPProvider: RemoteFileProvider {
     private func ensureConnected() throws -> SFTPClient {
         guard let sftp else { throw RemoteProviderError.notConnected }
         return sftp
+    }
+
+    /// Size of a local file, or `nil` if it does not exist or cannot be read.
+    nonisolated private static func fileSize(at url: URL) -> Int64? {
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path) else {
+            return nil
+        }
+        return (attributes[.size] as? NSNumber)?.int64Value
     }
 
     nonisolated private static func join(_ directory: String, _ name: String) -> String {

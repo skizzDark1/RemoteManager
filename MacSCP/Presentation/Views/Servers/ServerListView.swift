@@ -61,8 +61,12 @@ struct ServerListView: View {
         .navigationTitle("Servers")
         .sheet(item: $editorSession) { session in
             ServerProfileEditorView(profile: session.profile, existingPassword: session.password) { profile, password in
-                await viewModel.save(profile: profile, password: password)
+                // Dismiss synchronously, then persist. The Task is created here rather
+                // than inside the editor so `profile` is copied on the MainActor
+                // instead of travelling through an async closure thunk (which was
+                // corrupting the struct and crashing in swift_retain).
                 editorSession = nil
+                Task { await viewModel.save(profile: profile, password: password) }
             }
         }
         .alert("Server Error", isPresented: errorBinding) {
@@ -72,6 +76,13 @@ struct ServerListView: View {
         } message: {
             Text(viewModel.errorMessage ?? "")
         }
+        .alert("Saved Servers Incomplete", isPresented: warningBinding) {
+            Button("OK") {
+                viewModel.loadWarning = nil
+            }
+        } message: {
+            Text(viewModel.loadWarning ?? "")
+        }
     }
 
     private func editSelected(_ profile: ServerProfile) {
@@ -79,6 +90,13 @@ struct ServerListView: View {
             let password = await viewModel.storedPassword(for: profile)
             editorSession = EditorSession(profile: profile, password: password)
         }
+    }
+
+    private var warningBinding: Binding<Bool> {
+        Binding(
+            get: { viewModel.loadWarning != nil },
+            set: { if !$0 { viewModel.loadWarning = nil } }
+        )
     }
 
     private var errorBinding: Binding<Bool> {
