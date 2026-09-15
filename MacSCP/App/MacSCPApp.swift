@@ -21,6 +21,15 @@ struct MacSCPApp: App {
             )
             .frame(minWidth: 980, minHeight: 640)
         }
-        .windowStyle(.titleBar)
+        // The app draws its own title bar, so the system one would just be a grey
+        // strip above it. Hiding it lets the content run to the top edge; the traffic
+        // lights stay, floating over our bar, which is why it carries a leading inset.
+        .windowStyle(.hiddenTitleBar)
+
+        // Gives the app a Settings… item at ⌘, for free, in the place every Mac user
+        // already looks for it.
+        Settings {
+            SettingsView()
+        }
     }
 }

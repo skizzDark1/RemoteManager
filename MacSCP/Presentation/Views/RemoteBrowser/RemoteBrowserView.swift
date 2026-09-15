@@ -6,13 +6,24 @@ struct RemoteBrowserView: View {
     @ObservedObject var viewModel: RemoteBrowserViewModel
     @ObservedObject var transferManager: TransferManager
 
-    /// Synchronous on purpose. An escaping `async` closure stored in a View struct is
-    /// what corrupted `ServerProfile` in the profile editor — the caller owns the
-    /// Task here, for the same reason.
-    let onDisconnect: () -> Void
+    /// Everything the source picker offers. Passed in rather than owned, because the
+    /// same lists will feed two pickers once there are two panes.
+    let localFolders: [LocalFolderAccess.Folder]
+    let serverProfiles: [ServerProfile]
+    let onSelectLocal: (URL) -> Void
+    let onSelectServer: (ServerProfile) -> Void
+    let onGrantFolder: () -> Void
 
-    @State private var isShowingDisconnectConfirm = false
+    /// Shell chrome that used to own a row of its own. It lives here now because the
+    /// path row is the only row at the top with content in every state — a row that
+    /// exists solely to hold one button is a row that is empty most of the time.
+    let sidebarVisible: Bool
+    let onToggleSidebar: () -> Void
+    /// `nil` when nothing is connected, which is also when there is nothing to eject.
+    let connectionLabel: String?
+    let onDisconnect: (() -> Void)?
 
+    @State private var isShowingSourceMenu = false
     @State private var isDropTargeted = false
 
     @State private var moveDestination = ""
@@ -29,11 +40,16 @@ struct RemoteBrowserView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            pathBar
+            Divider().overlay(Theme.borderSoft)
             toolbar
-            Divider()
+            Divider().overlay(Theme.borderSoft)
+            FileListHeader(field: $viewModel.sortField, ascending: $viewModel.sortAscending)
+            Divider().overlay(Theme.borderSoft)
             fileList
         }
-        .navigationTitle(viewModel.currentPath)
+        // No `navigationTitle`: the window has no title bar to put it in, and the
+        // path is shown in our own bar instead.
         .sheet(isPresented: $isShowingMoveDialog) { moveSheet }
         .sheet(isPresented: $isShowingRenameDialog) { renameSheet }
         .sheet(isPresented: $isShowingNewFolderDialog) { newFolderSheet }
@@ -53,16 +69,6 @@ struct RemoteBrowserView: View {
             Button("OK") { viewModel.errorMessage = nil }
         } message: {
             Text(viewModel.errorMessage ?? "")
-        }
-        .confirmationDialog(
-            "Disconnect while transfers are running?",
-            isPresented: $isShowingDisconnectConfirm,
-            titleVisibility: .visible
-        ) {
-            Button("Pause and Disconnect") { onDisconnect() }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("Transfers in progress will be paused. They keep their place and can be resumed once you reconnect.")
         }
     }
 
@@ -192,73 +198,312 @@ struct RemoteBrowserView: View {
         .frame(width: 560)
     }
 
-    private var toolbar: some View {
-        HStack(spacing: 12) {
-            Button {
+    // MARK: - Location
+
+    /// Where you are, and nothing else. Kept separate from the action row because
+    /// "which folder" and "do something to the selection" are different questions,
+    /// and mixing them is what made the old single row hard to scan.
+    private var pathBar: some View {
+        HStack(spacing: 8) {
+            Button(action: onToggleSidebar) {
+                Image(systemName: "sidebar.leading")
+                    .font(.system(size: 12, weight: .medium))
+                    .frame(width: 28, height: 26)
+            }
+            .buttonStyle(ChromeButtonStyle(tint: sidebarVisible ? Theme.accent : Theme.textSecondary))
+            .keyboardShortcut("s", modifiers: [.command, .option])
+            .help("Show or hide the sidebar")
+
+            sourcePicker
+
+            iconButton("arrow.up", help: "Go up") {
                 Task { await viewModel.goUp() }
-            } label: {
-                Label("Up", systemImage: "arrow.up")
+            }
+            .disabled(viewModel.currentPath == "/")
+
+            breadcrumbs
+
+            Spacer(minLength: 8)
+
+            // Finder puts the item count above the list; ours rides at the end of the
+            // path row, and gives way to the selection count when there is one.
+            Text(countSummary)
+                .font(Typography.numeric)
+                .foregroundStyle(viewModel.hasSelection ? Theme.accent : Theme.textMuted)
+
+            if let connectionLabel, let onDisconnect {
+                Divider().frame(height: 16)
+
+                HStack(spacing: 7) {
+                    Circle().fill(Theme.good).frame(width: 6, height: 6)
+                    Text(connectionLabel)
+                        .font(Typography.numeric)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+
+                Button(action: onDisconnect) {
+                    Image(systemName: "eject")
+                        .font(.system(size: 11))
+                        .frame(width: 28, height: 26)
+                }
+                .buttonStyle(ChromeButtonStyle())
+                .help("Disconnect")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+    }
+
+    /// Where the pane is pointed. Both kinds of source live in one menu on purpose:
+    /// to the pane they are the same thing, and separating them into two controls
+    /// would imply a difference that isn't there.
+    /// A plain `Button` with a `popover`, deliberately not a `Menu`.
+    ///
+    /// `Menu` under `menuStyle(.borderlessButton)` sizes its label by whatever it
+    /// decides and ignores the rest: a `frame` on the label did nothing, a `frame` on
+    /// the Menu re-centred the contents, a `Spacer` collapsed to zero, and a
+    /// definite-width spacer changed nothing either. Only `padding` ever had an
+    /// effect. Four attempts is enough evidence that the control is not going to be
+    /// argued with — a Button obeys a frame, so the chip is a Button.
+    private var sourcePicker: some View {
+        Button {
+            isShowingSourceMenu = true
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: viewModel.source?.symbol ?? "questionmark.circle")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.accent)
+                    // Sized to the glyph. The wider column was padding the gap the
+                    // spacing was already providing.
+                    .frame(width: 14)
+
+                Text(viewModel.source?.displayName ?? "—")
+                    .font(Typography.controlStrong)
+                    .foregroundStyle(Theme.textPrimary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+
+                // Keeps the chevron off the name even when the chip is at its
+                // narrowest — below this the two would touch.
+                Spacer(minLength: 12)
+
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 9, weight: .medium))
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            .padding(.horizontal, 12)
+            .frame(height: 28)
+            // Grows with the name between a floor and a ceiling: the floor stops a
+            // short name producing a stub, the ceiling stops one long folder pushing
+            // the breadcrumb off the bar. `fixedSize` is what makes it size to the
+            // name at all — without it the flexible Spacer inside would let the chip
+            // stretch to the maximum every time.
+            .frame(minWidth: 160, maxWidth: 300)
+            .fixedSize(horizontal: true, vertical: false)
+        }
+        .buttonStyle(ChromeButtonStyle())
+        .popover(isPresented: $isShowingSourceMenu, arrowEdge: .bottom) {
+            sourceMenu
+        }
+    }
+
+    /// Both kinds of source in one list on purpose: to the pane they are the same
+    /// thing, and splitting them into two controls would imply a difference that
+    /// isn't there.
+    private var sourceMenu: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            menuHeading("This Mac")
+
+            ForEach(localFolders) { folder in
+                SourceMenuRow(title: folder.name, symbol: "folder") {
+                    isShowingSourceMenu = false
+                    onSelectLocal(folder.url)
+                }
             }
 
-            Button {
+            SourceMenuRow(title: "Add Folder…", symbol: "plus") {
+                isShowingSourceMenu = false
+                onGrantFolder()
+            }
+
+            if !serverProfiles.isEmpty {
+                Divider()
+                    .overlay(Theme.borderSoft)
+                    .padding(.vertical, 5)
+
+                menuHeading("Servers")
+
+                ForEach(serverProfiles) { profile in
+                    SourceMenuRow(
+                        title: profile.name,
+                        symbol: "externaldrive.connected.to.line.below"
+                    ) {
+                        isShowingSourceMenu = false
+                        onSelectServer(profile)
+                    }
+                }
+            }
+        }
+        .padding(8)
+        .frame(width: 240)
+        .background(Theme.surface)
+    }
+
+    private func menuHeading(_ text: String) -> some View {
+        Text(text.uppercased())
+            .font(Typography.label)
+            .tracking(0.8)
+            .foregroundStyle(Theme.textMuted)
+            .padding(.horizontal, 8)
+            .padding(.top, 4)
+            .padding(.bottom, 3)
+    }
+
+    /// Its own view so each row owns its hover state — a `@State` in a `ForEach` body
+    /// would be shared and every row would light up together.
+    private struct SourceMenuRow: View {
+        let title: String
+        let symbol: String
+        let action: () -> Void
+
+        @State private var isHovering = false
+
+        var body: some View {
+            Button(action: action) {
+                HStack(spacing: 9) {
+                    Image(systemName: symbol)
+                        .font(.system(size: 12))
+                        .foregroundStyle(isHovering ? Theme.accentBright : Theme.textSecondary)
+                        .frame(width: 16)
+                    Text(title)
+                        .font(Typography.control)
+                        .foregroundStyle(Theme.textPrimary)
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 8)
+                .frame(height: 26)
+                .background(
+                    RoundedRectangle(cornerRadius: 6)
+                        .fill(isHovering ? Theme.surfaceHigh : Color.clear)
+                )
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .onHover { isHovering = $0 }
+        }
+    }
+
+    private var countSummary: String {
+        if viewModel.hasSelection {
+            return "\(viewModel.selectedItemIDs.count) selected"
+        }
+        let count = viewModel.filteredItems.count
+        return count == 1 ? "1 item" : "\(count) items"
+    }
+
+    private var breadcrumbs: some View {
+        // Each component is a jump target, so going three levels up is one click.
+        let parts = viewModel.currentPath.split(separator: "/").map(String.init)
+
+        return HStack(spacing: 3) {
+            crumb("/", path: "/")
+
+            ForEach(Array(parts.enumerated()), id: \.offset) { index, name in
+                Text("/")
+                    .font(Typography.numeric)
+                    .foregroundStyle(Theme.textMuted.opacity(0.5))
+                crumb(name, path: "/" + parts[0...index].joined(separator: "/"))
+            }
+        }
+    }
+
+    private func crumb(_ label: String, path: String) -> some View {
+        let isCurrent = path == viewModel.currentPath
+
+        return Button {
+            Task { await viewModel.navigate(to: path) }
+        } label: {
+            Text(label)
+                .font(Typography.numeric)
+                .foregroundStyle(isCurrent ? Theme.textPrimary : Theme.textSecondary)
+        }
+        .buttonStyle(.plain)
+        .disabled(isCurrent)
+    }
+
+    // MARK: - Actions
+
+    private var toolbar: some View {
+        HStack(spacing: 6) {
+            iconButton("arrow.clockwise", help: "Refresh") {
                 Task { await viewModel.loadCurrentDirectory() }
-            } label: {
-                Label("Refresh", systemImage: "arrow.clockwise")
             }
-
-            Button {
+            iconButton("folder.badge.plus", help: "New folder") {
                 newFolderName = ""
                 isShowingNewFolderDialog = true
-            } label: {
-                Label("New Folder", systemImage: "folder.badge.plus")
             }
 
-            TextField("Filter files", text: $viewModel.filterText)
-                .textFieldStyle(.roundedBorder)
-                .frame(maxWidth: 240)
+            TextField("Filter", text: $viewModel.filterText)
+                .textFieldStyle(.plain)
+                .font(Typography.control)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 5)
+                .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 7))
+                .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(Theme.border, lineWidth: 1))
+                .frame(maxWidth: 200)
 
             Toggle("Hidden", isOn: $viewModel.showsHiddenFiles)
                 .toggleStyle(.switch)
+                .controlSize(.mini)
+                .font(Typography.control)
+                .foregroundStyle(Theme.textSecondary)
 
-            Spacer()
+            Spacer(minLength: 12)
 
-            if viewModel.hasSelection {
-                Text("\(viewModel.selectedItemIDs.count) selected")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Button {
+            // Selection actions, grouped and on the right — they only mean anything
+            // once something is selected, and their disabled state says so.
+            textButton("Download", symbol: "arrow.down", tint: Theme.download,
+                       enabled: viewModel.hasDownloadableSelection) {
                 viewModel.enqueueDownloadSelected(using: transferManager)
-            } label: {
-                Label("Download", systemImage: "arrow.down.circle")
             }
-            .disabled(!viewModel.hasDownloadableSelection)
-
-            Button {
+            textButton("Move to…", symbol: "arrow.right", tint: Theme.textSecondary,
+                       enabled: viewModel.hasSelection) {
                 moveDestination = viewModel.currentPath
                 isShowingMoveDialog = true
-            } label: {
-                Label("Move to…", systemImage: "arrow.right.doc.on.clipboard")
-            }
-            .disabled(!viewModel.hasSelection)
-
-            Divider()
-                .frame(height: 16)
-
-            // Asks first only when there is actually something to lose. A dialog that
-            // appears every time teaches people to dismiss it without reading.
-            Button {
-                if transferManager.hasActiveJobs {
-                    isShowingDisconnectConfirm = true
-                } else {
-                    onDisconnect()
-                }
-            } label: {
-                Label("Disconnect", systemImage: "eject")
             }
         }
-        .padding(12)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+    }
+
+    private func iconButton(_ symbol: String, help: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(Typography.control)
+                .frame(width: 28, height: 26)
+        }
+        .buttonStyle(ChromeButtonStyle())
+        .help(help)
+    }
+
+    private func textButton(
+        _ title: String,
+        symbol: String,
+        tint: Color,
+        enabled: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: symbol).font(.system(size: 11))
+                Text(title).font(Typography.control)
+            }
+            .padding(.horizontal, 10)
+            .frame(height: 26)
+        }
+        .buttonStyle(ChromeButtonStyle(tint: tint))
+        .disabled(!enabled)
     }
 
     private var errorBinding: Binding<Bool> {

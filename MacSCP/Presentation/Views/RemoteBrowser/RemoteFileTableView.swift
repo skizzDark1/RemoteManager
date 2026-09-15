@@ -37,11 +37,16 @@ struct RemoteFileTableView: NSViewRepresentable {
         tableView.headerView = nil
         tableView.allowsMultipleSelection = true
         tableView.allowsEmptySelection = true
-        tableView.rowHeight = 46
+        // 46 was sized for a two-line row that no longer exists. At one line it was
+        // mostly empty space — and empty space here costs exactly what the list is
+        // for: how many files you can see without scrolling.
+        // Finder's list view row. 46 was sized for a two-line layout that no longer
+        // exists; this is simply what the system uses for one line of 13 pt text.
+        tableView.rowHeight = 24
         tableView.style = .inset
         tableView.backgroundColor = .clear
         tableView.selectionHighlightStyle = .regular
-        tableView.intercellSpacing = NSSize(width: 0, height: 2)
+        tableView.intercellSpacing = NSSize(width: 0, height: 0)
 
         let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("file"))
         column.resizingMask = .autoresizingMask
